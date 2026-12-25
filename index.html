@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>bookworm — Your cozy corner for shelves, margin notes, and friends</title>
   <meta name="description" content="bookworm is a cozy reading journal, personal bookshelf, and book club app. Track pages, % or audio minutes, save margin notes and reading spots, and read alongside friends." />
-  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="icon" type="image/png" href="/bookworm-legal/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
@@ -88,11 +88,12 @@
       letter-spacing: -0.02em;
     }
 
-    .brand-link img {
+    .brand-link svg {
       width: 34px;
       height: 34px;
       border-radius: 8px;
       border: 1px solid var(--border);
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -204,6 +205,16 @@
       font-size: 12px;
     }
 
+    @keyframes heroFloat {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* Phone Showcase */
     .phone-frame {
       background: var(--surface);
@@ -213,6 +224,7 @@
       max-width: 344px;
       margin: 0 auto;
       width: 100%;
+      animation: heroFloat 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .phone-screen {
@@ -256,11 +268,27 @@
       color: var(--ink-secondary);
     }
 
-    .shelf-tab { padding: 6px 0 8px; }
+    .shelf-tab {
+      padding: 6px 0 8px;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: color 180ms ease;
+    }
     .shelf-tab.active {
       color: var(--espresso);
       border-bottom: 2px solid var(--espresso);
       margin-bottom: -1px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active {
+      display: block;
+      animation: panelFade 260ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .mini-card {
@@ -460,6 +488,13 @@
       align-items: center;
       justify-content: center;
       color: #FFFDF8;
+      cursor: pointer;
+      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), filter 200ms ease;
+    }
+
+    .spine:hover {
+      transform: rotate(180deg) translateY(8px);
+      filter: brightness(1.06);
     }
 
     .spine-1 { width: 36px; height: 114px; background: var(--espresso); }
@@ -493,7 +528,12 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink-secondary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
     }
+
+    .log-pill:hover { transform: translateY(-1px); }
 
     .log-pill.active {
       background: var(--accent-soft);
@@ -519,12 +559,22 @@
       font-size: 11px;
       color: var(--ink-secondary);
       font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, border-color 180ms ease;
     }
+
+    .cal-cell:hover { transform: scale(1.06); }
 
     .cal-cell.read {
       background: var(--honey);
       border-color: var(--caramel);
       color: var(--ink);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .phone-frame, .tab-panel.active { animation: none; }
+      .spine, .log-pill, .cal-cell, .btn-primary, .btn-secondary { transition: none; }
     }
 
     /* Visual 3: Margin Note Post */
@@ -708,7 +758,14 @@
   <header>
     <div class="container nav-inner">
       <a class="brand-link" href="./index.html">
-        <img src="./favicon.png" alt="bookworm icon" />
+        <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect width="120" height="120" fill="#FAF7F0"/>
+          <circle cx="60" cy="60" r="44" fill="#F4E5E2"/>
+          <path d="M22 48L60 54L98 48V86L60 92L22 86V48Z" fill="#6B271C"/>
+          <path d="M26 46C38 42 50 44 60 51C70 44 82 42 94 46V82C82 78 70 80 60 87C50 80 38 78 26 82V46Z" fill="#FFFDF8" stroke="#1F2124" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M60 51V87" stroke="#1F2124" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M77 45H86V94L81.5 89L77 94V45Z" fill="#EFC663" stroke="#1F2124" stroke-width="2.4" stroke-linejoin="round"/>
+        </svg>
         <span>bookworm</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -744,42 +801,89 @@
             <span class="streak-chip">6-day streak</span>
           </div>
 
-          <div class="shelf-tabs" aria-hidden="true">
-            <span class="shelf-tab">Books</span>
-            <span class="shelf-tab active">Statistics</span>
-            <span class="shelf-tab">Activities</span>
+          <div class="shelf-tabs" role="tablist" aria-label="My Shelf tabs">
+            <button type="button" class="shelf-tab" role="tab" aria-selected="false" data-tab="books">Books</button>
+            <button type="button" class="shelf-tab active" role="tab" aria-selected="true" data-tab="stats">Statistics</button>
+            <button type="button" class="shelf-tab" role="tab" aria-selected="false" data-tab="activities">Activities</button>
           </div>
 
-          <div class="mini-card">
-            <div class="mini-label">This week · 144 pages</div>
-            <div class="week-dots">
-              <div><div class="day-dot active" aria-label="Monday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>M</div>
-              <div><div class="day-dot active" aria-label="Tuesday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Tu</div>
-              <div><div class="day-dot active" aria-label="Wednesday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>W</div>
-              <div><div class="day-dot active" aria-label="Thursday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Th</div>
-              <div><div class="day-dot active" aria-label="Friday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>F</div>
-              <div><div class="day-dot active" aria-label="Saturday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Sa</div>
-              <div><div class="day-dot">0</div>Su</div>
+          <div class="tab-panel active" data-panel="stats">
+            <div class="mini-card">
+              <div class="mini-label">This week · 144 pages</div>
+              <div class="week-dots">
+                <div><div class="day-dot active" aria-label="Monday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>M</div>
+                <div><div class="day-dot active" aria-label="Tuesday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Tu</div>
+                <div><div class="day-dot active" aria-label="Wednesday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>W</div>
+                <div><div class="day-dot active" aria-label="Thursday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Th</div>
+                <div><div class="day-dot active" aria-label="Friday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>F</div>
+                <div><div class="day-dot active" aria-label="Saturday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Sa</div>
+                <div><div class="day-dot">0</div>Su</div>
+              </div>
+            </div>
+
+            <div class="mini-card">
+              <div class="mini-book">
+                <div class="book-cover-mini" aria-hidden="true">P</div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 700; font-size: 13.5px;">Piranesi</div>
+                  <div class="mini-meta">Susanna Clarke · p. 166 / 245 · 68%</div>
+                  <div class="progress-track"><div class="progress-fill"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mini-card">
+              <p class="quote-note">“The Beauty of the House is immeasurable; its Kindness infinite.”</p>
+              <span class="spot-tag">
+                <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.25 8 14.5 8 14.5C8 14.5 13 10.25 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.25C7.03 8.25 6.25 7.47 6.25 6.5C6.25 5.53 7.03 4.75 8 4.75C8.97 4.75 9.75 5.53 9.75 6.5C9.75 7.47 8.97 8.25 8 8.25Z" fill="#3F5E46"/></svg>
+                Armistice Coffee
+              </span>
             </div>
           </div>
 
-          <div class="mini-card">
-            <div class="mini-book">
-              <div class="book-cover-mini" aria-hidden="true">P</div>
-              <div style="flex: 1;">
-                <div style="font-weight: 700; font-size: 13.5px;">Piranesi</div>
-                <div class="mini-meta">Susanna Clarke · p. 166 / 245 · 68%</div>
-                <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="tab-panel" data-panel="books">
+            <div class="mini-card">
+              <div class="mini-book">
+                <div class="book-cover-mini" aria-hidden="true">P</div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 700; font-size: 13.5px;">Piranesi</div>
+                  <div class="mini-meta">Reading · p. 166 / 245</div>
+                </div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-book">
+                <div class="book-cover-mini" style="background: var(--forest);" aria-hidden="true">N</div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 700; font-size: 13.5px;">Normal People</div>
+                  <div class="mini-meta">Finished · Sally Rooney</div>
+                </div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-book">
+                <div class="book-cover-mini" style="background: var(--caramel); color: var(--ink);" aria-hidden="true">B</div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 700; font-size: 13.5px;">Babel</div>
+                  <div class="mini-meta">Want to read · R.F. Kuang</div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="mini-card">
-            <p class="quote-note">“The Beauty of the House is immeasurable; its Kindness infinite.”</p>
-            <span class="spot-tag">
-              <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.25 8 14.5 8 14.5C8 14.5 13 10.25 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.25C7.03 8.25 6.25 7.47 6.25 6.5C6.25 5.53 7.03 4.75 8 4.75C8.97 4.75 9.75 5.53 9.75 6.5C9.75 7.47 8.97 8.25 8 8.25Z" fill="#3F5E46"/></svg>
-              Armistice Coffee
-            </span>
+          <div class="tab-panel" data-panel="activities">
+            <div class="mini-card">
+              <div style="font-weight: 700; font-size: 13px;">Logged +24 pages · Piranesi</div>
+              <div class="mini-meta">Today · Armistice Coffee</div>
+            </div>
+            <div class="mini-card">
+              <div style="font-weight: 700; font-size: 13px;">Logged +35 min audio · Babel</div>
+              <div class="mini-meta">Yesterday · Evening walk</div>
+            </div>
+            <div class="mini-card">
+              <div style="font-weight: 700; font-size: 13px;">Finished Normal People</div>
+              <div class="mini-meta">3 days ago · 266 pages</div>
+            </div>
           </div>
         </div>
       </div>
@@ -816,21 +920,21 @@
           <p>Whether you read paperbacks, Kindle, or audiobooks, every session updates your weekly streak circles and monthly reading calendar without pressure.</p>
           <span class="band-detail">Weekly &amp; monthly reading calendar</span>
         </div>
-        <div class="band-visual" aria-hidden="true">
-          <div class="log-pills">
-            <div class="log-pill active">Pages</div>
-            <div class="log-pill">%</div>
-            <div class="log-pill">Audio min</div>
+        <div class="band-visual">
+          <div class="log-pills" role="group" aria-label="Logging unit preview">
+            <button type="button" class="log-pill active">Pages</button>
+            <button type="button" class="log-pill">%</button>
+            <button type="button" class="log-pill">Audio min</button>
           </div>
-          <div class="mini-label">December reading streak</div>
+          <div class="mini-label">December reading streak (tap a day)</div>
           <div class="cal-grid">
-            <div class="cal-cell read">14</div>
-            <div class="cal-cell read">15</div>
-            <div class="cal-cell">16</div>
-            <div class="cal-cell read">17</div>
-            <div class="cal-cell read">18</div>
-            <div class="cal-cell read">19</div>
-            <div class="cal-cell read">20</div>
+            <button type="button" class="cal-cell read" aria-pressed="true">14</button>
+            <button type="button" class="cal-cell read" aria-pressed="true">15</button>
+            <button type="button" class="cal-cell" aria-pressed="false">16</button>
+            <button type="button" class="cal-cell read" aria-pressed="true">17</button>
+            <button type="button" class="cal-cell read" aria-pressed="true">18</button>
+            <button type="button" class="cal-cell read" aria-pressed="true">19</button>
+            <button type="button" class="cal-cell read" aria-pressed="true">20</button>
           </div>
         </div>
       </article>
@@ -889,7 +993,7 @@
     </section>
 
     <section id="philosophy" class="philosophy">
-      <img class="philosophy-mark" src="./bookworm-logo.png" alt="bookworm emblem" />
+      <img class="philosophy-mark" src="/bookworm-legal/bookworm-logo.png" alt="bookworm emblem" />
       <h2>Designed to feel like a quiet corner</h2>
       <p>
         Most book apps feel like noisy review databases or social networks chasing clicks. Bookworm is crafted around warm parchment, unhurried reading habits, and sharing books with the friends you’d actually text about a great chapter.
@@ -926,5 +1030,36 @@
       </nav>
     </div>
   </footer>
+
+  <script>
+    document.querySelectorAll('.shelf-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.shelf-tab').forEach(function (t) {
+          var active = t === btn;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-panel') === target);
+        });
+      });
+    });
+
+    document.querySelectorAll('.log-pill').forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        document.querySelectorAll('.log-pill').forEach(function (p) {
+          p.classList.toggle('active', p === pill);
+        });
+      });
+    });
+
+    document.querySelectorAll('.cal-cell').forEach(function (cell) {
+      cell.addEventListener('click', function () {
+        var isRead = cell.classList.toggle('read');
+        cell.setAttribute('aria-pressed', isRead ? 'true' : 'false');
+      });
+    });
+  </script>
 </body>
 </html>
