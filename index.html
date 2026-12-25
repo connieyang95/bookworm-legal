@@ -149,13 +149,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--espresso);
-      color: #FFFDF8;
+      background: var(--accent-soft);
+      color: var(--espresso);
+      border: 1px solid var(--chai-border);
       text-decoration: none;
       font-weight: 700;
       font-size: 15px;
-      padding: 13px 22px;
-      border-radius: 10px;
+      padding: 11px 20px;
+      border-radius: 8px;
     }
 
     .btn-secondary {
@@ -163,13 +164,13 @@
       align-items: center;
       gap: 8px;
       background: var(--surface);
-      color: var(--espresso);
-      border: 1px solid var(--chai-border);
+      color: var(--ink);
+      border: 1px solid var(--border);
       text-decoration: none;
       font-weight: 600;
       font-size: 15px;
-      padding: 12px 20px;
-      border-radius: 10px;
+      padding: 11px 20px;
+      border-radius: 8px;
     }
 
     .hero-note {
@@ -220,10 +221,31 @@
       border-radius: 999px;
     }
 
+    .shelf-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .shelf-tab {
+      padding: 6px 0 8px;
+    }
+
+    .shelf-tab.active {
+      color: var(--espresso);
+      border-bottom: 2px solid var(--espresso);
+      margin-bottom: -1px;
+    }
+
     .mini-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 13px;
       margin-bottom: 10px;
     }
@@ -568,27 +590,33 @@
             <span class="streak-chip">6-day streak</span>
           </div>
 
+          <div class="shelf-tabs" aria-hidden="true">
+            <span class="shelf-tab">Books</span>
+            <span class="shelf-tab active">Statistics</span>
+            <span class="shelf-tab">Activities</span>
+          </div>
+
+          <div class="mini-card">
+            <div style="font-size: 11px; font-weight: 700; color: var(--ink-secondary); text-transform: uppercase; letter-spacing: 0.4px;">This week · 144 pages</div>
+            <div class="week-dots">
+              <div><div class="day-dot active">✓</div>M</div>
+              <div><div class="day-dot active">✓</div>Tu</div>
+              <div><div class="day-dot active">✓</div>W</div>
+              <div><div class="day-dot active">✓</div>Th</div>
+              <div><div class="day-dot active">✓</div>F</div>
+              <div><div class="day-dot active">✓</div>Sa</div>
+              <div><div class="day-dot">0</div>Su</div>
+            </div>
+          </div>
+
           <div class="mini-card">
             <div class="mini-book">
               <div class="book-spine" aria-hidden="true">P</div>
               <div style="flex: 1;">
                 <div style="font-weight: 700; font-size: 13.5px;">Piranesi</div>
-                <div class="mini-meta">Susanna Clarke · p. 166 / 245</div>
+                <div class="mini-meta">Susanna Clarke · p. 166 / 245 · 68%</div>
                 <div class="progress-track"><div class="progress-fill"></div></div>
               </div>
-            </div>
-          </div>
-
-          <div class="mini-card">
-            <div style="font-size: 11px; font-weight: 700; color: var(--ink-secondary); text-transform: uppercase; letter-spacing: 0.4px;">This week</div>
-            <div class="week-dots">
-              <div><div class="day-dot active">18</div>M</div>
-              <div><div class="day-dot active">24</div>Tu</div>
-              <div><div class="day-dot active">15</div>W</div>
-              <div><div class="day-dot active">30</div>Th</div>
-              <div><div class="day-dot active">22</div>F</div>
-              <div><div class="day-dot active">35</div>Sa</div>
-              <div><div class="day-dot">0</div>Su</div>
             </div>
           </div>
 
