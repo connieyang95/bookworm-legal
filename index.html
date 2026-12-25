@@ -409,6 +409,24 @@
     }
 
     /* Editorial Feature Bands (alternating, visual-led like mynu.app) */
+    .features-header {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 4px;
+    }
+
+    .features-header h2 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: -0.025em;
+    }
+
+    .features-header p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ink-secondary);
+    }
+
     .bands {
       padding: 28px 0 64px;
       display: grid;
@@ -428,7 +446,7 @@
 
     .band.reverse .band-visual { order: -1; }
 
-    .band-copy h2 {
+    .band-copy h3 {
       margin: 0 0 10px;
       font-size: 26px;
       line-height: 1.2;
@@ -804,7 +822,6 @@
         </p>
         <div class="cta-row">
           <a class="btn-primary" href="./support.html">Get iOS updates &amp; support</a>
-          <a class="btn-secondary" href="#features">Explore features</a>
         </div>
         <div class="hero-meta">
           <span class="ios-tag">iOS App · Coming Soon</span>
@@ -907,10 +924,14 @@
       </div>
     </section>
 
-    <section id="features" class="bands" aria-label="Core features">
+    <section id="features" class="bands" aria-labelledby="features-heading">
+      <div class="features-header">
+        <h2 id="features-heading">Explore features</h2>
+        <p>Built like a quiet neighborhood café—warm paper, clear progress, and zero algorithmic noise.</p>
+      </div>
       <article class="band">
         <div class="band-copy">
-          <h2>Your reading life, turned into a shelf</h2>
+          <h3>Your reading life, turned into a shelf</h3>
           <p>Browse your books spine-out on a warm walnut shelf. Import your Goodreads CSV in seconds and discover new reads matched to your genres and daily pace.</p>
           <span class="band-detail">Goodreads CSV import · Genre &amp; pace Discover</span>
         </div>
@@ -934,7 +955,7 @@
 
       <article class="band reverse">
         <div class="band-copy">
-          <h2>Log pages, % complete, or audio minutes in seconds</h2>
+          <h3>Log pages, % complete, or audio minutes in seconds</h3>
           <p>Whether you read paperbacks (by page), e-readers (by % of book completion), or audiobooks (by minutes listened), every session updates your weekly streak circles and monthly reading calendar without pressure.</p>
           <span class="band-detail">Weekly &amp; monthly reading calendar</span>
         </div>
@@ -959,7 +980,7 @@
 
       <article class="band">
         <div class="band-copy">
-          <h2>Keep margin notes and the places you read</h2>
+          <h3>Keep margin notes and the places you read</h3>
           <p>Save a favorite quote, a photo of a dog-eared page, and tag the coffee shop or park bench where a chapter stayed with you.</p>
           <span class="band-detail">Quotes · Page photos · Reading spots</span>
         </div>
@@ -980,7 +1001,7 @@
 
       <article class="band reverse">
         <div class="band-copy">
-          <h2>Read better together, without the noise</h2>
+          <h3>Read better together, without the noise</h3>
           <p>Follow friends you actually know, see what’s on their nightstand, and organize cozy book clubs with zero ads or algorithmic clutter.</p>
           <span class="band-detail">Private clubs · Friend feed</span>
         </div>
