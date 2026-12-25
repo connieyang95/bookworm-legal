@@ -88,11 +88,18 @@
       letter-spacing: -0.02em;
     }
 
-    .brand-link svg {
+    .brand-icon {
       width: 34px;
       height: 34px;
       border-radius: 8px;
       border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      width: 118px;
+      height: 29px;
+      display: block;
       flex-shrink: 0;
     }
 
@@ -757,16 +764,27 @@
 <body>
   <header>
     <div class="container nav-inner">
-      <a class="brand-link" href="./index.html">
-        <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <a class="brand-link" href="./index.html" aria-label="bookworm home">
+        <svg class="brand-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
           <rect width="120" height="120" fill="#FAF7F0"/>
-          <circle cx="60" cy="60" r="44" fill="#F4E5E2"/>
-          <path d="M22 48L60 54L98 48V86L60 92L22 86V48Z" fill="#6B271C"/>
-          <path d="M26 46C38 42 50 44 60 51C70 44 82 42 94 46V82C82 78 70 80 60 87C50 80 38 78 26 82V46Z" fill="#FFFDF8" stroke="#1F2124" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M60 51V87" stroke="#1F2124" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M77 45H86V94L81.5 89L77 94V45Z" fill="#EFC663" stroke="#1F2124" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M18 39L60 46L102 39V86L60 93L18 86V39Z" fill="#6B271C"/>
+          <path d="M24 36C37 31 49 34 60 42C71 34 83 31 96 36V80C83 75 71 78 60 86C49 78 37 75 24 80V36Z" fill="#FFFDF8"/>
+          <path d="M24 36C37 31 49 34 60 42V86C49 78 37 75 24 80V36Z" fill="#9E3B33"/>
+          <path d="M60 42C71 34 83 31 96 36V80C83 75 71 78 60 86V42Z" fill="#EFC663"/>
+          <path d="M60 84C49 70 36 66 36 55C36 47 45 45 54 50C64 55 72 60 81 55C85 52 84 44 74 39C79 44 79 49 74 51C66 54 56 46 47 44C36 42 29 50 32 60C35 70 49 74 60 84Z" fill="#C97E28"/>
         </svg>
-        <span>bookworm</span>
+        <svg class="brand-wordmark" viewBox="0 0 260 64" fill="none" aria-hidden="true">
+          <circle cx="248" cy="22" r="4.2" fill="#EFC663"/>
+          <path d="M 22 44 V 15 C 22 10 31 10 31 16 V 28 C 31 28 21 28 21 39 C 21 48 31 51 39 48 C 46 45 47 36 42 31 C 37 26 28 28 26 34" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 44 47 C 49 51 60 51 65 44 C 69 38 66 29 58 29 C 50 29 47 38 51 45 C 55 51 68 51 74 46" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 74 46 C 79 51 90 51 94 44 C 98 38 95 29 87 29 C 79 29 76 38 80 45 C 84 51 95 51 102 47" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 105 49 V 15 C 105 11 112 11 112 15 V 39" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 106 39 C 112 31 122 29 122 34 C 122 39 112 40 112 40 L 124 49" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 124 49 C 128 51 132 45 133 32 C 134 45 138 50 142 50 C 146 50 149 43 150 32 C 151 44 155 50 160 50 C 165 50 168 41 168 32" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 168 45 C 172 51 184 51 188 44 C 192 38 189 29 181 29 C 173 29 170 38 174 45 C 178 51 188 51 195 47" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 197 49 V 32 M 197 38 C 200 30 208 28 213 33" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 216 49 V 35 C 216 29 228 29 228 36 V 49 M 228 36 C 228 29 240 29 240 36 V 45 C 240 50 247 50 250 44" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
