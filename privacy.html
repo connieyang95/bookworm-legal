@@ -38,7 +38,7 @@
     <div class="nav"><a href="./index.html">&larr; Bookworm Legal &amp; Support</a></div>
     <h1>Privacy Policy</h1>
     <div class="meta">
-      <strong>Effective Date:</strong> December 25, 2026<br />
+      <strong>Effective Date:</strong> January 1, 2027<br />
       <strong>App Name:</strong> Bookworm<br />
       <strong>Developer:</strong> Connie Yang<br />
       <strong>Contact Email:</strong> <a href="mailto:bookwormapp.support@gmail.com">bookwormapp.support@gmail.com</a>
@@ -51,18 +51,18 @@
     <h3>A. Information You Provide Directly</h3>
     <ul>
       <li><strong>Account Information:</strong> Display name, email address, and authentication provider identifier when you sign up via Email, Google Sign-In, or Sign in with Apple.</li>
-      <li><strong>Profile Details:</strong> Optional @username, biography, reader badge, or profile photo you choose to add.</li>
+      <li><strong>Profile Details &amp; Privacy:</strong> Optional @username, biography, reader badge, profile photo, and your <strong>Public vs. Private</strong> shelf visibility preference (allowing you to require follow-request approval before others view your bookshelf, activity, and stats).</li>
       <li><strong>Reading &amp; Shelf Data:</strong> Books you add or import (via Goodreads, Kindle, or Kobo CSV exports), reading status (Reading, Want to Read, Finished), page/percentage/audio-minute logs, star ratings, margin notes, optional reading photos, and optional third-space reading locations (e.g., coffee shops, libraries, parks).</li>
-      <li><strong>Clubs &amp; Social Activity:</strong> Reading updates shared to your Feed, kudos, comments, club gatherings, RSVPs, book polls, and discussion board replies.</li>
+      <li><strong>Clubs &amp; Social Activity:</strong> Reading updates shared to your Feed, kudos, comments (which you can delete at any time), content/comment moderation reports, club gatherings, RSVPs, book polls, and discussion board replies.</li>
       <li><strong>Optional Phone Discovery:</strong> If you choose to enter your phone number for friend discovery or sync your device contacts, phone numbers are normalized and hashed on your device using SHA-256 before being sent to our servers. We do not upload or store your raw address book contacts.</li>
     </ul>
 
     <h3>B. Information Collected Automatically &amp; Third-Party Services</h3>
     <ul>
-      <li><strong>Authentication, Database &amp; Media Storage:</strong> User accounts, profiles, shelves, reading logs, and uploaded reading photos are stored in Supabase (encrypted in transit via HTTPS/TLS and at rest).</li>
+      <li><strong>Authentication, Database &amp; Media Storage:</strong> User accounts, profiles, shelves, reading logs, uploaded reading photos, and 7-day in-app notification history are stored in Supabase (encrypted in transit via HTTPS/TLS and at rest).</li>
+      <li><strong>Push Notifications:</strong> If you enable push notifications, your Expo push token and notification category preferences are stored to deliver friend, comment, and club alerts.</li>
       <li><strong>Book Metadata Lookups:</strong> When you search for books or import a CSV without full metadata, Bookworm queries Google Books and Open Library using book titles, authors, or ISBNs (no personal user data is sent).</li>
-      <li><strong>AI Discussion Guides:</strong> When you request a club discussion guide, the book title and author are sent to our AI provider (Google Gemini API) to generate prompts (no personal account details are included).</li>
-      <li><strong>Diagnostics &amp; Crash Logs:</strong> Basic device OS, app version, in-app product events, and crash diagnostics used solely to keep the app stable and improve core features.</li>
+      <li><strong>Diagnostics &amp; Support:</strong> Bookworm does not run third-party advertising or behavioral analytics SDKs. Optional diagnostic details are only shared if you choose to email support (<a href="mailto:bookwormapp.support@gmail.com">bookwormapp.support@gmail.com</a>).</li>
     </ul>
 
     <h2>3. How We Use Your Information</h2>
@@ -78,7 +78,7 @@
     <ul>
       <li><strong>Supabase</strong> (authentication, Postgres database, file storage)</li>
       <li><strong>Apple / Google</strong> (sign-in authentication)</li>
-      <li><strong>Google Gemini API</strong> (book-level discussion guide generation)</li>
+      <li><strong>Expo Push Service</strong> (delivering optional push notifications you opt into)</li>
     </ul>
 
     <h2>5. Data Retention &amp; Account Deletion</h2>
